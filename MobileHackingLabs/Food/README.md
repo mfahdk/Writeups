@@ -1,8 +1,12 @@
-# Food Store – Android SQL Injection Challenge
+# Food Store – Android SQLi Challenge
 
 A hands-on Android application security lab focused on identifying and exploiting a SQL Injection (SQLi) vulnerability in the signup functionality of a fictional Food Store application. The objective is to reverse engineer the APK, analyze its database interactions, and exploit the vulnerable signup process to register as a Pro user.
 
-**Key Concepts:** Android Reverse Engineering, SQL Injection (SQLi), Database Analysis, Input Validation, and Secure Coding.
+**Key Concepts:** Android Reverse Engineering, SQL Injection (SQLi),
+Database Analysis, Input Validation, Secure Coding, and OWASP MASVS/MASTG.
+
+**OWASP Mapping:** This lab maps to MASVS-CODE-4 and demonstrates
+MASTG-style static and dynamic analysis techniques.
 
 **Tools:** JADX, and ADB.
 
@@ -66,6 +70,48 @@ VALUES ('admin', 'dGVzdA==', 'dGVzdEFkZHJlc3M=', 1),
        ('test', 'dGVzdA==', 'dGVzdEFkZHJlc3M=', 0);
 ```
 ![Image Alt](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/6.png)
- 
-After logging in with the newly created `admin` account and its decoded password, I confirmed the exploit was successful and gained Pro privileges. In a real-world scenario, this vulnerability could allow attackers to bypass access controls, escalate privileges, and manipulate or access sensitive database records.
+
+## Impact
+
+In this lab, the SQL injection allowed an attacker-controlled signup
+value to alter the database query and create an account with Pro privileges.
+
+In a real application, the impact would depend on the database permissions
+and authorization design. Potential consequences could include unauthorized
+changes to database records or access to functionality intended for
+privileged users.
+
+## Recommended Remediation
+
+- Use **parameterized queries** or Android's `SQLiteDatabase.insert()`
+  with `ContentValues` instead of concatenating user input into SQL.
+- Validate inputs against expected formats and lengths, but do not rely
+  on validation alone to prevent SQL injection.
+- Enforce subscription privileges on a trusted backend rather than
+  relying solely on a value stored or controlled by the client.
+- Do not use Base64 as password protection. Use a trusted authentication
+  system and appropriate server-side password hashing.
+
+## OWASP MASVS/MASTG Mapping
+
+### MASVS-CODE-4: Input Validation
+
+[MASVS-CODE-4](https://mas.owasp.org/MASVS/controls/MASVS-CODE-4/)
+requires applications to validate and sanitize untrusted input.
+
+In this lab, the username was concatenated into an SQL statement. The
+untrusted input changed the query's structure and resulted in an account
+being created with `isPro` set to `1`.
+
+### MASTG Testing Approach
+
+The assessment used techniques described in the
+[OWASP Mobile Application Security Testing Guide](https://mas.owasp.org/MASTG/):
+
+1. **Static analysis:** Decompiled the APK and traced signup input to the
+   SQL query in `addUser()`.
+2. **Dynamic testing:** Submitted a crafted username through the signup
+   page and checked the resulting account.
+3. **Impact assessment:** Confirmed unauthorized Pro access within the lab
+   and documented remediation recommendations.
 
