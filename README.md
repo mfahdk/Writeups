@@ -19,7 +19,7 @@ A collection of personal writeups for Hack The Box (HTB) machines, shared only a
 
 # MobileHackingLab Writeups
 
-### [Food Store (Android)](https://github.com/mfahdk/Writeups/new/main/MobileHackingLabs/Food)
+### [Food Store (Android)](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/README.md)
 
 # Proofs of Concepts
 A collection of Proofs of Concept (PoCs), including custom code developed by me to extend, automate, or complete existing exploits. Some PoCs are based on publicly available research or exploits that demonstrate only partial functionality, which I have adapted to demonstrate additional capabilities such as command execution or RCE.
