@@ -18,6 +18,7 @@ A collection of personal writeups for Hack The Box (HTB) machines, shared only a
 ### [Fluffy machine (Easy)](https://github.com/mfahdk/Writeups/tree/main/HackTheBox/Fluffy) <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/windows8/windows8-original.svg" alt="Windows" width="15"/>
 
 # MobileHackingLab Writeups
+A collection of personal writeups documenting hands-on Android application security labs from Mobile Hacking Lab. Each writeup covers the analysis and exploitation process, including APK decompilation, reverse engineering, vulnerability identification, dynamic analysis, and exploitation, along with key findings and takeaways for learning and reference.
 
 ### [Food Store (Android)](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/README.md) <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg" alt="Android" width="17"/>
 
