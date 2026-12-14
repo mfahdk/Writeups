@@ -16,6 +16,24 @@ And to install the APK file on my device, I used the command `adb install appnam
 
 ![Image Alt](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/1.png)
 
+## Initial APK Analysis with MobSF
+
+Before manually decompiling the APK, I performed an initial static analysis using **Mobile Security Framework (MobSF)** to identify potential security issues and assess the application's security posture.
+
+The scan reported a **security score of 60/100** and highlighted several findings, including:
+
+- **2 High-severity findings:** Security issues identified by MobSF that warrant further investigation.
+- **R8 build without markers:** MobSF flagged the build as potentially suspicious because the APK did not contain the expected R8-related markers. This is an indicator for further investigation, not confirmation of malicious activity.
+
+![Image Alt](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/mobsf1.png)
+
+I also reviewed the Android Manifest analysis provided by MobSF. One notable finding was that **Android Debuggable was enabled** (`android:debuggable="true"`).
+
+This allows debugging tools to interact with the application and can expose additional opportunities for runtime inspection and dynamic analysis. It is generally not recommended for production builds.
+
+![Image Alt](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/mobsf2.png)
+
+These initial findings provided useful leads for the subsequent manual analysis using JADX and dynamic testing.
 
 ## APK Decompilation and Source Code Analysis
 Used JADX to decompile the Food Store APK and extract its source code into a readable format. This allowed me to inspect the application's Java code, understand its database interactions, and investigate the signup functionality for potential SQL injection vulnerabilities.
