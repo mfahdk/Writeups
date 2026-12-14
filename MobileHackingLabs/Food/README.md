@@ -105,7 +105,7 @@ chmod 755 /data/local/tmp/frida-server
 /data/local/tmp/frida-server &
 ```
 
-[Frida Server Setup](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/frida1.png)
+[Image Alt](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/frida1.png)
 
 ### **Hooking SQLiteDatabase.execSQL()**
 
@@ -127,7 +127,7 @@ Java.perform(function() {
 
 After launching the application with Frida and registering a user, I captured the SQL statements in the Frida console. The output confirmed that the injected username modified the original SQL query, creating an additional record with `isPro` set to `1`.
 
-[Frida SQL Execution Output](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/frida2.png)
+[Image Alt](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/frida2.png)
 
 ## Impact
 
