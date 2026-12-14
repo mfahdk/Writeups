@@ -89,6 +89,46 @@ VALUES ('admin', 'dGVzdA==', 'dGVzdEFkZHJlc3M=', 1),
 ```
 ![Image Alt](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/6.png)
 
+## Dynamic Analysis with Frida
+
+To observe the SQL queries at runtime, I used **Frida** with a rooted Genymotion Android emulator. First, I pushed the matching Frida Server binary to the device, granted execution permissions, and started the server.
+
+```bash
+adb push frida-server-17.31.1-android-x86_64 /data/local/tmp/frida-server
+````
+
+On the Android shell:
+
+```
+su
+chmod 755 /data/local/tmp/frida-server
+/data/local/tmp/frida-server &
+```
+
+[Frida Server Setup](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/frida1.png)
+
+### **Hooking SQLiteDatabase.execSQL()**
+
+I created a Frida script (`foodstore.js`) to hook Android's `SQLiteDatabase.execSQL()` method and print SQL queries whenever the application executes them.
+
+**foodstore.js**
+
+```
+Java.perform(function() {
+    var SQLiteDatabase = Java.use("android.database.sqlite.SQLiteDatabase");
+    var execSQL = SQLiteDatabase.execSQL.overload("java.lang.String");
+
+    execSQL.implementation = function(sql) {
+        console.log("\nexecSQL called with SQL: " + sql);
+        return execSQL.call(this, sql);
+    };
+});
+```
+
+After launching the application with Frida and registering a user, I captured the SQL statements in the Frida console. The output confirmed that the injected username modified the original SQL query, creating an additional record with `isPro` set to `1`.
+
+[Frida SQL Execution Output](https://github.com/mfahdk/Writeups/blob/main/MobileHackingLabs/Food/frida2.png)
+
 ## Impact
 
 In this lab, the SQL injection allowed an attacker-controlled signup
